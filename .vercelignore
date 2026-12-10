@@ -1,0 +1,9 @@
+scripts/
+СИЛАБУС/
+Dockerfile
+docker-compose.yml
+.dockerignore
+*.bat
+*.sh
+package.json
+README.md

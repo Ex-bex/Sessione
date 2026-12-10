@@ -8,7 +8,7 @@ PORT="${1:-${PORT:-8080}}"
 HOST="${HOST:-0.0.0.0}"
 
 if command -v node >/dev/null 2>&1; then
-  exec node server.js "$PORT"
+  exec node scripts/server.js "$PORT"
 fi
 
 PYTHON_BIN=""

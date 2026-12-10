@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - beta
   workflow_dispatch:
 
 permissions:
@@ -31,7 +32,8 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js .nojekyll _site/
+          cp index.html styles.css app.js manifest.json sw.js .nojekyll _site/
+          cp -r icons _site/icons
           cp -r data _site/data
 
       - name: Upload Pages artifact

@@ -9,4 +9,4 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
-exec node discover.js "$@"
+exec node scripts/discover.js "$@"

@@ -8,7 +8,7 @@ if "%PORT%"=="" set "PORT=8080"
 
 where node >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
-  node server.js %PORT%
+  node scripts\server.js %PORT%
   goto :end
 )
 

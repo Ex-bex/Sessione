@@ -1,17 +1,18 @@
 {
   "name": "sessione-prep",
-  "version": "1.1.0",
-  "description": "Подготовка к сессии в формате ПДД Тест Казахстан — локально, через Docker и с автообнаружением в Radmin VPN",
-  "main": "server.js",
+  "version": "1.2.0-beta.1",
+  "private": true,
+  "description": "Подготовка к сессии в формате ПДД Тест Казахстан — мобильная PWA-версия, Docker и автообнаружение Radmin VPN",
   "scripts": {
-    "start": "node server.js",
-    "discover": "node discover.js"
+    "start": "node scripts/server.js",
+    "discover": "node scripts/discover.js"
   },
   "keywords": [
     "exam",
     "quiz",
     "pdd-kz",
     "radmin-vpn",
+    "pwa",
     "sessione"
   ],
   "license": "MIT"

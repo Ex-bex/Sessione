@@ -161,6 +161,11 @@
   const elQExpBody = $("q-explanation-body");
   const elBtnPrev = $("btn-prev");
   const elBtnNext = $("btn-next");
+  const elMobilePos = $("mobile-pos-indicator");
+  const elBtnMobileFilters = $("btn-mobile-filters");
+  const elQuizDropdowns = $("quiz-dropdowns-group");
+  const elBtnToggleNumGrid = $("btn-toggle-numgrid");
+  const elQuestionCard = $("question-card");
 
   // Modal refs
   const elModal = $("subject-modal");
@@ -186,7 +191,16 @@
   // ---------------- Theme ----------------
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    elThemeBtn.textContent = theme === "dark" ? "☀️ Тема" : "🌙 Тема";
+    const elThemeIcon = $("theme-icon");
+    if (elThemeIcon) {
+      elThemeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    } else {
+      elThemeBtn.textContent = theme === "dark" ? "☀️ Тема" : "🌙 Тема";
+    }
+    const metaTheme = $("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#020617" : "#0f172a");
+    }
   }
   applyTheme(store.theme);
 
@@ -1683,10 +1697,14 @@
       });
     });
 
-    // Scroll active number button smoothly into view inside the strip
+    // Scroll active number button smoothly into view inside the strip (centered on mobile horizontal strip)
     const activeNumBtn = elNumGrid.querySelector(".q-num-btn.is-current");
     if (activeNumBtn) {
-      activeNumBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      activeNumBtn.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    if (elMobilePos) {
+      elMobilePos.textContent = `${state.currentIndex + 1} / ${qs.length}`;
     }
 
     // Current Question
@@ -2207,8 +2225,9 @@
           ${renderLinkRowHtml("Публичная / текущая ссылка", currentUrl, false)}
         </div>
         <div class="net-note">
-          Сайт сейчас открыт в статическом режиме (например, GitHub Pages).<br/>
-          Для локальной раздачи и <b>автообнаружения в Radmin VPN</b> на множестве устройств запустите на любом ПК <code>start.bat</code> (хост), а на остальных устройствах — <code>find-radmin.bat</code> (автоподключение).
+          Сайт сейчас открыт в облачном / статическом режиме (Vercel или GitHub Pages) — работает с любого телефона без включения ПК.<br/>
+          📱 <b>Офлайн-режим в университете:</b> нажмите в меню браузера <b>«На экран Домой» / «Установить приложение»</b> — все 1748 вопросов сохранятся на телефоне и будут открываться даже без интернета.<br/>
+          💻 Для локальной раздачи в <b>Radmin VPN</b> запустите на ПК <code>start.bat</code>, а на других устройствах — <code>find-radmin.bat</code>.
         </div>
       `;
     } finally {
@@ -2240,6 +2259,108 @@
   if (elNetModal) {
     elNetModal.addEventListener("click", (e) => {
       if (e.target === elNetModal) closeNetworkModal();
+    });
+  }
+
+  // ---------------- Mobile Controls, Touch Swipes & PWA Offline Support ----------------
+  if (elBtnMobileFilters && elQuizDropdowns) {
+    elBtnMobileFilters.addEventListener("click", () => {
+      const isOpen = elQuizDropdowns.classList.toggle("is-open");
+      elBtnMobileFilters.setAttribute("aria-expanded", String(isOpen));
+      elBtnMobileFilters.textContent = isOpen ? "Фильтры ▴" : "Фильтры ▾";
+    });
+  }
+
+  if (elBtnToggleNumGrid && elNumGrid) {
+    elBtnToggleNumGrid.addEventListener("click", () => {
+      const expanded = elNumGrid.classList.toggle("is-expanded");
+      elBtnToggleNumGrid.textContent = expanded ? "Свернуть ▴" : "Все № ▾";
+    });
+  }
+
+  // Horizontal swipe left/right between questions on smartphones
+  if (elQuestionCard) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let ignoreSwipe = false;
+
+    elQuestionCard.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches || e.touches.length !== 1) {
+          ignoreSwipe = true;
+          return;
+        }
+        const target = e.target;
+        if (
+          target &&
+          target.closest &&
+          target.closest(".rich-table-wrap, .code-block-wrap, pre, .math-block, input, select, textarea")
+        ) {
+          ignoreSwipe = true;
+          return;
+        }
+        ignoreSwipe = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
+      },
+      { passive: true }
+    );
+
+    elQuestionCard.addEventListener(
+      "touchend",
+      (e) => {
+        if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const dt = Date.now() - touchStartTime;
+
+        if (dt <= 700 && Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+          if (dx < 0 && state.currentIndex < state.questions.length - 1) {
+            state.currentIndex++;
+            renderQuiz();
+          } else if (dx > 0 && state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuiz();
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // PWA Install Prompt & Offline Service Worker Registration
+  const elBtnInstallPwa = $("btn-install-pwa");
+  let deferredInstallPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (elBtnInstallPwa) elBtnInstallPwa.classList.remove("hidden");
+  });
+
+  if (elBtnInstallPwa) {
+    elBtnInstallPwa.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      elBtnInstallPwa.classList.add("hidden");
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (elBtnInstallPwa) elBtnInstallPwa.classList.add("hidden");
+  });
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
 

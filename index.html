@@ -2,8 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сессия — Тренажер и Экзамен (ПДД формат)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sessione" />
+  <title>Сессия — Тренажер и Экзамен (ПДД формат · Beta)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,7 +21,7 @@
         <button id="btn-home" class="brand" type="button" title="На главную к выбору предмета">
           <span class="brand-badge">ПДД·РК</span>
           <span class="brand-text">
-            <strong>Sessione Prep</strong>
+            <strong>Sessione Prep <span class="beta-tag">BETA</span></strong>
             <small id="brand-subtitle">1748 вопросов · 7 предметов</small>
           </span>
         </button>
@@ -26,13 +33,16 @@
 
         <div class="topbar-actions">
           <button id="btn-errors-global" class="btn btn-ghost hidden" type="button" title="Работа над ошибками">
-            Ошибки (<span id="global-errors-count">0</span>)
+            ⚠ <span class="btn-label-desktop">Ошибки </span>(<span id="global-errors-count">0</span>)
+          </button>
+          <button id="btn-install-pwa" class="btn btn-ghost hidden" type="button" title="Установить как приложение на телефон">
+            📲<span class="btn-label-desktop"> Приложение</span>
           </button>
           <button id="btn-network" class="btn btn-ghost" type="button" title="Подключение по Radmin VPN, автообнаружение серверов и устройств">
-            🌐 Сеть
+            🌐<span class="btn-label-desktop"> Сеть</span>
           </button>
           <button id="btn-theme" class="btn btn-ghost" type="button" title="Переключить тему">
-            🌙 Тема
+            <span id="theme-icon">🌙</span><span class="btn-label-desktop"> Тема</span>
           </button>
         </div>
       </div>
@@ -105,21 +115,29 @@
       <div class="pdd-control-bar">
         <div class="pdd-control-inner">
           <div class="pdd-left-controls">
-            <button id="btn-back-home" class="btn btn-outline btn-sm" type="button">← Предметы</button>
+            <div class="pdd-mobile-toprow">
+              <button id="btn-back-home" class="btn btn-outline btn-sm" type="button">← <span class="hide-xxs">Предметы</span></button>
 
-            <select id="quiz-section-select" class="select-control" title="Выбрать раздел"></select>
+              <button id="btn-open-range" class="btn btn-outline btn-sm" type="button" title="Настроить диапазон вопросов и рандом">
+                ⚙️ Диапазон
+              </button>
 
-            <select id="quiz-ticket-select" class="select-control" title="Выбрать билет или формат"></select>
+              <button id="btn-mobile-filters" class="btn btn-outline btn-sm mobile-only" type="button" aria-expanded="false">
+                Фильтры ▾
+              </button>
+            </div>
 
-            <button id="btn-open-range" class="btn btn-outline btn-sm" type="button" title="Настроить диапазон вопросов и рандом">
-              ⚙️ Диапазон
-            </button>
+            <div id="quiz-dropdowns-group" class="quiz-dropdowns-group">
+              <select id="quiz-section-select" class="select-control" title="Выбрать раздел"></select>
 
-            <select id="quiz-mode-select" class="select-control select-mode" title="Переключить режим">
-              <option value="prep">Подготовка (ответ виден)</option>
-              <option value="exam1">Экзамен v1 (сразу зелёный/красный)</option>
-              <option value="exam2">Экзамен v2 (результат в конце)</option>
-            </select>
+              <select id="quiz-ticket-select" class="select-control" title="Выбрать билет или формат"></select>
+
+              <select id="quiz-mode-select" class="select-control select-mode" title="Переключить режим">
+                <option value="prep">Подготовка (ответ виден)</option>
+                <option value="exam1">Экзамен v1 (сразу зелёный/красный)</option>
+                <option value="exam2">Экзамен v2 (результат в конце)</option>
+              </select>
+            </div>
           </div>
 
           <div class="pdd-right-metrics">
@@ -160,11 +178,14 @@
         <div class="pdd-numbers-inner">
           <div class="pdd-numbers-header">
             <span id="numbers-strip-title">Вопросы</span>
-            <div class="numbers-legend">
-              <span class="leg"><i class="swatch sw-current"></i>Текущий</span>
-              <span class="leg" id="leg-neutral"><i class="swatch sw-answered"></i>Отвечен</span>
-              <span class="leg"><i class="swatch sw-correct"></i>Верно</span>
-              <span class="leg"><i class="swatch sw-wrong"></i>Ошибка</span>
+            <div class="numbers-header-right">
+              <div class="numbers-legend">
+                <span class="leg"><i class="swatch sw-current"></i>Текущий</span>
+                <span class="leg" id="leg-neutral"><i class="swatch sw-answered"></i>Отвечен</span>
+                <span class="leg"><i class="swatch sw-correct"></i>Верно</span>
+                <span class="leg"><i class="swatch sw-wrong"></i>Ошибка</span>
+              </div>
+              <button id="btn-toggle-numgrid" class="btn-link-xs mobile-only" type="button">Все № ▾</button>
             </div>
           </div>
           <div id="question-number-grid" class="question-number-grid" role="navigation" aria-label="Номера вопросов"></div>
@@ -216,6 +237,7 @@
               <span>Клавиши:</span>
               <kbd>1</kbd>–<kbd>5</kbd> ответ · <kbd>←</kbd><kbd>→</kbd> переход
             </div>
+            <div id="mobile-pos-indicator" class="mobile-only mobile-pos-indicator">1 / 1</div>
             <button id="btn-next" class="btn btn-primary" type="button">Следующий →</button>
           </div>
         </article>

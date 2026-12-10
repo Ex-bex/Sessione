@@ -10,7 +10,7 @@ if %ERRORLEVEL% NEQ 0 (
   exit /b 1
 )
 
-node discover.js %*
+node scripts\discover.js %*
 echo.
 pause
 endlocal

@@ -10,7 +10,7 @@ const zlib = require("zlib");
 const crypto = require("crypto");
 const { exec } = require("child_process");
 
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, "..");
 const HOST = process.env.HOST || "0.0.0.0";
 const START_PORT = parseInt(process.argv[2] || process.env.PORT || "8080", 10) || 8080;
 const EXTERNAL_PORT = parseInt(process.env.HOST_PORT || "", 10) || null;

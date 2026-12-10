@@ -2,7 +2,9 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package.json server.js discover.js index.html styles.css app.js ./
+COPY package.json index.html styles.css app.js manifest.json sw.js ./
+COPY scripts ./scripts
+COPY icons ./icons
 COPY data ./data
 
 ENV NODE_ENV=production \
@@ -19,4 +21,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 USER node
 
-CMD ["node", "server.js"]
+CMD ["node", "scripts/server.js"]
