@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сессия — Тренажер и Экзамен (ПДД формат)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Application Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="btn-home" class="brand" type="button" title="На главную к выбору предмета">
+          <span class="brand-badge">ПДД·РК</span>
+          <span class="brand-text">
+            <strong>Sessione Prep</strong>
+            <small id="brand-subtitle">1748 вопросов · 7 предметов</small>
+          </span>
+        </button>
+
+        <div id="topbar-session-info" class="topbar-session hidden">
+          <span id="topbar-subject-name" class="topbar-subject"></span>
+          <span id="topbar-mode-pill" class="mode-pill"></span>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-errors-global" class="btn btn-ghost hidden" type="button" title="Работа над ошибками">
+            Ошибки (<span id="global-errors-count">0</span>)
+          </button>
+          <button id="btn-network" class="btn btn-ghost" type="button" title="Подключение по Radmin VPN, автообнаружение серверов и устройств">
+            🌐 Сеть
+          </button>
+          <button id="btn-theme" class="btn btn-ghost" type="button" title="Переключить тему">
+            🌙 Тема
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW: Subject & Mode Selection -->
+    <main id="view-home" class="container home-view">
+      <section class="hero-card">
+        <div class="hero-main">
+          <h1>Подготовка к сессии в формате ПДД Тест Казахстан</h1>
+          <p class="hero-sub">
+            Актуальная база по всем 7 документам сессии: 5 тестовых дисциплин (правильный ответ — вариант A в исходниках,
+            в экзамене варианты перемешиваются) и 2 устных экзамена с подробными ответами, формулами, схемами и кодом C# на казахском языке.
+          </p>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <!-- Mode Selector Panel -->
+        <div class="mode-selector-panel">
+          <div class="panel-label">1. Выберите режим работы</div>
+          <div class="mode-cards" id="home-mode-cards">
+            <button type="button" class="mode-card active" data-mode="prep">
+              <div class="mode-card-head">
+                <span class="mode-dot dot-prep"></span>
+                <strong>Режим подготовки</strong>
+              </div>
+              <p>Правильный ответ сразу подсвечен зелёным + виден полный разбор, формулы и код. Удобно учить все вопросы.</p>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="exam1">
+              <div class="mode-card-head">
+                <span class="mode-dot dot-exam1"></span>
+                <strong>Экзамен · Версия 1 (ПДД РК)</strong>
+              </div>
+              <p>Варианты перемешаны. При нажатии ответа номер сверху сразу загорается <b>зелёным</b> или <b>красным</b> и виден разбор.</p>
+            </button>
+
+            <button type="button" class="mode-card" data-mode="exam2">
+              <div class="mode-card-head">
+                <span class="mode-dot dot-exam2"></span>
+                <strong>Экзамен · Версия 2 (Строгий)</strong>
+              </div>
+              <p>Без подсказок и подсветки во время ответа. Номер сверху просто отмечается. Итоговый результат и разбор — в конце.</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Resume / Mistakes Bar -->
+      <section id="quick-actions-bar" class="quick-actions hidden"></section>
+
+      <!-- Subjects Grid -->
+      <section class="subjects-section">
+        <div class="section-header-row">
+          <h2>2. Выберите предмет и раздел / билет</h2>
+          <div class="filter-pills" id="home-lang-filter">
+            <button type="button" class="pill active" data-lang="ALL">Все (7)</button>
+            <button type="button" class="pill" data-lang="KZ">Қазақша</button>
+            <button type="button" class="pill" data-lang="RU">Русский</button>
+            <button type="button" class="pill" data-lang="EN">English</button>
+          </div>
+        </div>
+        <div id="subjects-grid" class="subjects-grid"></div>
+      </section>
+    </main>
+
+    <!-- TEST / EXAM VIEW: PDD KZ Interface -->
+    <main id="view-quiz" class="quiz-shell hidden">
+      <!-- Top Control & Stats Strip -->
+      <div class="pdd-control-bar">
+        <div class="pdd-control-inner">
+          <div class="pdd-left-controls">
+            <button id="btn-back-home" class="btn btn-outline btn-sm" type="button">← Предметы</button>
+
+            <select id="quiz-section-select" class="select-control" title="Выбрать раздел"></select>
+
+            <select id="quiz-ticket-select" class="select-control" title="Выбрать билет или формат"></select>
+
+            <button id="btn-open-range" class="btn btn-outline btn-sm" type="button" title="Настроить диапазон вопросов и рандом">
+              ⚙️ Диапазон
+            </button>
+
+            <select id="quiz-mode-select" class="select-control select-mode" title="Переключить режим">
+              <option value="prep">Подготовка (ответ виден)</option>
+              <option value="exam1">Экзамен v1 (сразу зелёный/красный)</option>
+              <option value="exam2">Экзамен v2 (результат в конце)</option>
+            </select>
+          </div>
+
+          <div class="pdd-right-metrics">
+            <div id="prep-search-wrap" class="search-wrap hidden">
+              <input id="prep-search-input" type="search" placeholder="Поиск по вопросам..." />
+              <span id="prep-search-count" class="search-count"></span>
+            </div>
+
+            <div class="metric-box metric-ok" title="Правильно">
+              <span class="metric-label">Верно</span>
+              <strong id="stat-correct">0</strong>
+            </div>
+            <div class="metric-box metric-bad" title="Ошибки">
+              <span class="metric-label">Ошибки</span>
+              <strong id="stat-wrong">0</strong>
+            </div>
+            <div class="metric-box metric-left" title="Отвечено / Всего">
+              <span class="metric-label">Прогресс</span>
+              <strong id="stat-progress">0/0</strong>
+            </div>
+            <div class="metric-box metric-time" title="Время">
+              <span class="metric-label">Время</span>
+              <strong id="stat-timer">00:00</strong>
+            </div>
+
+            <button id="btn-finish-exam" class="btn btn-primary btn-sm hidden" type="button">
+              Завершить экзамен
+            </button>
+            <button id="btn-restart-quiz" class="btn btn-outline btn-sm" type="button" title="Начать заново">
+              ↻ Заново
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDD KZ Top Question Number Strip -->
+      <section class="pdd-numbers-bar">
+        <div class="pdd-numbers-inner">
+          <div class="pdd-numbers-header">
+            <span id="numbers-strip-title">Вопросы</span>
+            <div class="numbers-legend">
+              <span class="leg"><i class="swatch sw-current"></i>Текущий</span>
+              <span class="leg" id="leg-neutral"><i class="swatch sw-answered"></i>Отвечен</span>
+              <span class="leg"><i class="swatch sw-correct"></i>Верно</span>
+              <span class="leg"><i class="swatch sw-wrong"></i>Ошибка</span>
+            </div>
+          </div>
+          <div id="question-number-grid" class="question-number-grid" role="navigation" aria-label="Номера вопросов"></div>
+        </div>
+      </section>
+
+      <!-- Exam Finished Summary Banner -->
+      <section id="exam-summary-banner" class="exam-summary-banner hidden"></section>
+
+      <!-- Main Question Workspace -->
+      <section class="question-workspace">
+        <article class="question-card" id="question-card">
+          <div class="question-meta-row">
+            <div class="q-badges">
+              <span id="q-pos-badge" class="badge badge-primary">Вопрос 1 из 40</span>
+              <span id="q-orig-badge" class="badge badge-muted">№1 в документе</span>
+              <span id="q-section-badge" class="badge badge-section">Раздел</span>
+            </div>
+            <div class="q-meta-actions">
+              <label id="prep-peek-toggle-wrap" class="peek-toggle hidden" title="Показать/скрыть выделение ответа в режиме подготовки">
+                <input type="checkbox" id="prep-show-answer" checked />
+                <span>Показывать ответ</span>
+              </label>
+              <button id="btn-bookmark" class="btn btn-ghost btn-xs" type="button" title="В избранное / сложные">
+                ☆ В сложные
+              </button>
+            </div>
+          </div>
+
+          <div id="q-text" class="q-text rich-content"></div>
+
+          <div id="q-options" class="q-options" role="radiogroup"></div>
+
+          <!-- Feedback & Detailed Explanation Box -->
+          <div id="q-feedback-banner" class="q-feedback-banner hidden"></div>
+
+          <div id="q-explanation-box" class="q-explanation-box hidden">
+            <div class="exp-header">
+              <span class="exp-title">Подробный ответ и разбор</span>
+              <span id="q-answer-chip" class="exp-chip"></span>
+            </div>
+            <div id="q-explanation-body" class="exp-body rich-content"></div>
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div class="q-nav-footer">
+            <button id="btn-prev" class="btn btn-outline" type="button">← Назад</button>
+            <div class="kbd-hints">
+              <span>Клавиши:</span>
+              <kbd>1</kbd>–<kbd>5</kbd> ответ · <kbd>←</kbd><kbd>→</kbd> переход
+            </div>
+            <button id="btn-next" class="btn btn-primary" type="button">Следующий →</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ticket / Section Modal Picker when clicking a Subject -->
+  <div id="subject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modal-subj-code" class="badge badge-primary"></span>
+          <h3 id="modal-subj-title"></h3>
+          <p id="modal-subj-sub"></p>
+        </div>
+        <button id="modal-close" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-block">
+          <div class="panel-label">Режим запуска</div>
+          <div class="pill-row" id="modal-mode-pills">
+            <button type="button" class="pill" data-mode="prep">Подготовка (ответ виден)</button>
+            <button type="button" class="pill" data-mode="exam1">Экзамен v1 (ПДД свет)</button>
+            <button type="button" class="pill" data-mode="exam2">Экзамен v2 (Строгий)</button>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <div class="panel-label">Раздел / Деңгей</div>
+          <div class="modal-section-list" id="modal-section-list"></div>
+        </div>
+
+        <div class="modal-block">
+          <div class="panel-label">Формат билета</div>
+          <div class="pill-row" id="modal-slice-pills">
+            <button type="button" class="pill active" data-slice="all">Весь выбранный список</button>
+            <button type="button" class="pill" data-slice="custom">⚙️ Свой диапазон / Настроить</button>
+            <button type="button" class="pill" data-slice="random25">Случайный билет (25)</button>
+            <button type="button" class="pill" data-slice="random40">Случайный экзамен (40)</button>
+            <button type="button" class="pill" data-slice="ticket25">Разбить на билеты по 25</button>
+            <button type="button" class="pill" data-slice="errors">Только мои ошибки</button>
+          </div>
+        </div>
+
+        <div id="modal-ticket-chips" class="ticket-chips hidden"></div>
+
+        <!-- Custom Range & Random Sampling Builder -->
+        <div id="modal-custom-panel" class="custom-range-panel hidden">
+          <div class="custom-panel-head">
+            <strong>⚙️ Настройка диапазона и выборки</strong>
+            <span id="custom-pool-hint" class="custom-hint">Доступно: 1–300</span>
+          </div>
+
+          <div class="custom-grid">
+            <div class="custom-field">
+              <label for="custom-from">Вопросы: От №</label>
+              <input id="custom-from" type="number" min="1" value="1" class="input-num" />
+            </div>
+            <div class="custom-field">
+              <label for="custom-to">До №</label>
+              <input id="custom-to" type="number" min="1" value="100" class="input-num" />
+            </div>
+            <div class="custom-field custom-shift-wrap">
+              <label>Сдвиг окна</label>
+              <div class="shift-btns">
+                <button type="button" id="custom-shift-prev" class="btn btn-outline btn-xs" title="Предыдущий блок">← Назад</button>
+                <button type="button" id="custom-shift-next" class="btn btn-outline btn-xs" title="Следующий блок">Дальше →</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="custom-range-presets" class="pill-row custom-presets-row"></div>
+
+          <div class="custom-divider"></div>
+
+          <div class="custom-grid custom-grid-2">
+            <div class="custom-field">
+              <label for="custom-count">Сколько вопросов выдать</label>
+              <input id="custom-count" type="number" min="1" value="40" class="input-num" />
+            </div>
+            <div class="custom-field">
+              <label>Порядок вопросов</label>
+              <div class="pill-row" id="custom-order-pills">
+                <button type="button" class="pill active" data-order="random">🔀 Рандом</button>
+                <button type="button" class="pill" data-order="seq">🔢 По порядку</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="custom-count-presets" class="pill-row custom-presets-row"></div>
+
+          <div class="custom-divider"></div>
+
+          <div class="custom-grid custom-grid-2">
+            <div class="custom-field">
+              <label>Вариантов ответа в вопросе</label>
+              <div class="pill-row" id="custom-optlimit-pills">
+                <button type="button" class="pill active" data-optlimit="0">Все</button>
+                <button type="button" class="pill" data-optlimit="4">4</button>
+                <button type="button" class="pill" data-optlimit="3">3</button>
+                <button type="button" class="pill" data-optlimit="2">2</button>
+              </div>
+            </div>
+            <div class="custom-field">
+              <label>Порядок вариантов ответа</label>
+              <div class="pill-row" id="custom-shufopts-pills">
+                <button type="button" class="pill active" data-shuf="auto">Авто</button>
+                <button type="button" class="pill" data-shuf="yes">Перемешать</button>
+                <button type="button" class="pill" data-shuf="no">Исходный</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="custom-summary-line" class="custom-summary-line"></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button id="modal-cancel" class="btn btn-outline" type="button">Отмена</button>
+        <button id="modal-start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Network & Radmin VPN Auto-Discovery Modal -->
+  <div id="network-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-primary">Автообнаружение сети</span>
+          <h3>🌐 Локальный доступ и Radmin VPN</h3>
+          <p>Автоматическое определение IP каждого устройства и поиск серверов в сети</p>
+        </div>
+        <button id="net-modal-close" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="modal-body" id="net-modal-body">
+        <div class="net-loading">Сканирование сетевых интерфейсов и Radmin VPN...</div>
+      </div>
+
+      <div class="modal-foot">
+        <button id="net-modal-scan" class="btn btn-outline" type="button">🔍 Найти устройства в Radmin VPN</button>
+        <button id="net-modal-ok" class="btn btn-primary" type="button">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

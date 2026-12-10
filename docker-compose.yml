@@ -1,0 +1,20 @@
+services:
+  sessione:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sessione-prep:latest
+    container_name: sessione-prep
+    ports:
+      - "0.0.0.0:${PORT:-8080}:8080"
+      - "0.0.0.0:${DISCOVERY_PORT:-48080}:48080/udp"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - DISCOVERY_PORT=48080
+      - NO_OPEN=1
+      - HOST_PORT=${PORT:-8080}
+      - HOST_NAME=${HOST_NAME:-}
+      - HOST_RADMIN_IPS=${HOST_RADMIN_IPS:-}
+      - HOST_LAN_IPS=${HOST_LAN_IPS:-}
+    restart: unless-stopped
