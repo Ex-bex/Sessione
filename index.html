@@ -38,6 +38,9 @@
           <button id="btn-install-pwa" class="btn btn-ghost hidden" type="button" title="Установить как приложение на телефон">
             📲<span class="btn-label-desktop"> Приложение</span>
           </button>
+          <button id="btn-schedule" class="btn btn-ghost" type="button" title="Расписание экзаменов сессии">
+            📅<span class="btn-label-desktop"> Расписание</span>
+          </button>
           <button id="btn-network" class="btn btn-ghost" type="button" title="Подключение по Radmin VPN, автообнаружение серверов и устройств">
             🌐<span class="btn-label-desktop"> Сеть</span>
           </button>
@@ -93,6 +96,9 @@
 
       <!-- Quick Resume / Mistakes Bar -->
       <section id="quick-actions-bar" class="quick-actions hidden"></section>
+
+      <!-- Exam Schedule Section -->
+      <section id="home-schedule-section" class="schedule-panel" aria-label="Расписание экзаменов"></section>
 
       <!-- Subjects Grid -->
       <section class="subjects-section">
@@ -360,6 +366,26 @@
       <div class="modal-foot">
         <button id="modal-cancel" class="btn btn-outline" type="button">Отмена</button>
         <button id="modal-start" class="btn btn-primary" type="button">Начать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam Schedule Modal -->
+  <div id="schedule-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sched-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-primary">Зимняя сессия · Декабрь 2026</span>
+          <h3 id="sched-modal-title">📅 Расписание экзаменов</h3>
+          <p id="sched-modal-sub">14 – 25 декабря · 8 экзаменов (время, корпус, аудитория и преподаватель)</p>
+        </div>
+        <button id="sched-modal-close" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="modal-body" id="sched-modal-body"></div>
+
+      <div class="modal-foot">
+        <button id="sched-modal-ok" class="btn btn-primary" type="button">Закрыть</button>
       </div>
     </div>
   </div>

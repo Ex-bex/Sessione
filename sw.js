@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "sessione-prep-beta-v1";
+const CACHE_NAME = "sessione-prep-beta-v2";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

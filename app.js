@@ -16,6 +16,182 @@
     exam2: "Экзамен v2 · Строгий",
   };
 
+  // ---------------- Exam Schedule Data ----------------
+  const EXAM_SCHEDULE = [
+    {
+      id: "ex1",
+      date: "2026-12-14",
+      dateLabel: "14 декабря",
+      dateShort: "14 дек",
+      dayRu: "Понедельник",
+      dayShort: "Пн",
+      dayKz: "Дүйсенбі",
+      timeStart: "09:00",
+      timeEnd: "09:50",
+      titleMain: "Методы оптимизации",
+      titleSub: "Оңтайландыру әдістері",
+      teacher: "Абдусалиев Нурислам Алдияруғли",
+      formatKind: "other",
+      formatRu: "Другое (Басқа)",
+      buildingRu: "",
+      buildingKz: "",
+      isBuilding4: false,
+      room: "",
+      subjectId: null,
+    },
+    {
+      id: "ex2",
+      date: "2026-12-14",
+      dateLabel: "14 декабря",
+      dateShort: "14 дек",
+      dayRu: "Понедельник",
+      dayShort: "Пн",
+      dayKz: "Дүйсенбі",
+      timeStart: "14:00",
+      timeEnd: "14:50",
+      titleMain: "Английский язык · Foreign Language",
+      titleSub: "Кәсіби бағытталған шетел тілі",
+      teacher: "Сүлеймен Олжас Мұратұлы",
+      formatKind: "test",
+      formatRu: "Комп. тест",
+      buildingRu: "Главный корпус",
+      buildingKz: "Бас оқу ғимараты",
+      isBuilding4: false,
+      room: "320",
+      subjectId: "pdf5",
+    },
+    {
+      id: "ex3",
+      date: "2026-12-15",
+      dateLabel: "15 декабря",
+      dateShort: "15 дек",
+      dayRu: "Вторник",
+      dayShort: "Вт",
+      dayKz: "Сейсенбі",
+      timeStart: "09:00",
+      timeEnd: "09:50",
+      titleMain: "Технология программирования (C#)",
+      titleSub: "Бағдарламалау технологиясы",
+      teacher: "Ельбергенова Газиза Жумашевна",
+      formatKind: "test",
+      formatRu: "Комп. тест",
+      buildingRu: "Главный корпус",
+      buildingKz: "Бас оқу ғимараты",
+      isBuilding4: false,
+      room: "339",
+      subjectId: "tp",
+    },
+    {
+      id: "ex4",
+      date: "2026-12-17",
+      dateLabel: "17 декабря",
+      dateShort: "17 дек",
+      dayRu: "Четверг",
+      dayShort: "Чт",
+      dayKz: "Бейсенбі",
+      timeStart: "09:00",
+      timeEnd: "10:00",
+      titleMain: "Мамандыққа кіріспе",
+      titleSub: "Введение в специальность",
+      teacher: "Изтаев Жалгасбек Дулатович",
+      formatKind: "oral",
+      formatRu: "Устный",
+      buildingRu: "Корпус №4 (Г)",
+      buildingKz: "№4 оқу ғимараты (Г)",
+      isBuilding4: true,
+      room: "705",
+      subjectId: "pdf7",
+    },
+    {
+      id: "ex5",
+      date: "2026-12-18",
+      dateLabel: "18 декабря",
+      dateShort: "18 дек",
+      dayRu: "Пятница",
+      dayShort: "Пт",
+      dayKz: "Жұма",
+      timeStart: "12:20",
+      timeEnd: "13:10",
+      titleMain: "Проф. русский (казахский) язык",
+      titleSub: "Кәсіби қазақ (орыс) тілі",
+      teacher: "Айтмамбетов Фарход Умирзакович",
+      formatKind: "test",
+      formatRu: "Комп. тест",
+      buildingRu: "Главный корпус",
+      buildingKz: "Бас оқу ғимараты",
+      isBuilding4: false,
+      room: "332",
+      subjectId: "pdf4",
+    },
+    {
+      id: "ex6",
+      date: "2026-12-21",
+      dateLabel: "21 декабря",
+      dateShort: "21 дек",
+      dayRu: "Понедельник",
+      dayShort: "Пн",
+      dayKz: "Дүйсенбі",
+      timeStart: "09:00",
+      timeEnd: "10:00",
+      titleMain: "Ақырлы құрылымдар мен ақпаратты кодтау",
+      titleSub: "Конечные структуры и кодирование информации",
+      teacher: "Көпжасарова Асылзат Ауезқызы",
+      formatKind: "oral",
+      formatRu: "Устный",
+      buildingRu: "Корпус №4 (Г)",
+      buildingKz: "№4 оқу ғимараты (Г)",
+      isBuilding4: true,
+      room: "603",
+      subjectId: "pdf10",
+    },
+    {
+      id: "ex7",
+      date: "2026-12-23",
+      dateLabel: "23 декабря",
+      dateShort: "23 дек",
+      dayRu: "Среда",
+      dayShort: "Ср",
+      dayKz: "Сәрсенбі",
+      timeStart: "09:00",
+      timeEnd: "09:50",
+      titleMain: "Мәдениеттану және психология",
+      titleSub: "Культурология и психология",
+      teacher: "Төлеу Әлішер Серікұлы, Есенова Сандугаш Рахимжановна",
+      formatKind: "test",
+      formatRu: "Комп. тест",
+      buildingRu: "Главный корпус",
+      buildingKz: "Бас оқу ғимараты",
+      isBuilding4: false,
+      room: "301",
+      subjectId: "kult",
+    },
+    {
+      id: "ex8",
+      date: "2026-12-25",
+      dateLabel: "25 декабря",
+      dateShort: "25 дек",
+      dayRu: "Пятница",
+      dayShort: "Пт",
+      dayKz: "Жұма",
+      timeStart: "15:40",
+      timeEnd: "16:30",
+      titleMain: "Java ортасында бағдарламалау",
+      titleSub: "Программирование на Java",
+      teacher: "Ельбергенова Газиза Жумашевна",
+      formatKind: "test",
+      formatRu: "Комп. тест",
+      buildingRu: "Главный корпус",
+      buildingKz: "Бас оқу ғимараты",
+      isBuilding4: false,
+      room: "339",
+      subjectId: "pdf9",
+    },
+  ];
+
+  const EXAM_BY_SUBJECT = new Map(
+    EXAM_SCHEDULE.filter((e) => e.subjectId).map((e) => [e.subjectId, e])
+  );
+
   // ---------------- Persistent Store ----------------
   function loadStore() {
     try {
@@ -30,6 +206,7 @@
           bookmarks: parsed.bookmarks || {}, // { [qId]: true }
           lastSession: parsed.lastSession || null,
           customPrefs: parsed.customPrefs || null,
+          scheduleCollapsed: Boolean(parsed.scheduleCollapsed),
         };
       }
     } catch (_) {}
@@ -41,6 +218,7 @@
       bookmarks: {},
       lastSession: null,
       customPrefs: null,
+      scheduleCollapsed: false,
     };
   }
 
@@ -125,6 +303,7 @@
 
   const elHeroStats = $("hero-stats");
   const elQuickBar = $("quick-actions-bar");
+  const elHomeSchedule = $("home-schedule-section");
   const elSubjectsGrid = $("subjects-grid");
 
   const elSecSelect = $("quiz-section-select");
@@ -792,6 +971,212 @@
     elGlobalErrBtn.classList.toggle("hidden", errTotal === 0);
   }
 
+  // ---------------- Exam Schedule Helpers & Rendering ----------------
+  function pluralDaysRu(n) {
+    const abs = Math.abs(n) % 100;
+    const last = abs % 10;
+    if (abs > 10 && abs < 20) return `${n} дней`;
+    if (last === 1) return `${n} день`;
+    if (last >= 2 && last <= 4) return `${n} дня`;
+    return `${n} дней`;
+  }
+
+  function parseLocalDateTime(dateStr, timeStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const [hh, mm] = timeStr.split(":").map(Number);
+    return new Date(y, m - 1, d, hh, mm, 0, 0);
+  }
+
+  function getScheduleEvaluated(now = new Date()) {
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const dateCounts = {};
+    const dateSeen = {};
+    for (const ex of EXAM_SCHEDULE) {
+      dateCounts[ex.date] = (dateCounts[ex.date] || 0) + 1;
+    }
+
+    const items = EXAM_SCHEDULE.map((ex) => {
+      dateSeen[ex.date] = (dateSeen[ex.date] || 0) + 1;
+      const [y, m, d] = ex.date.split("-").map(Number);
+      const examMid = new Date(y, m - 1, d).getTime();
+      const diffDays = Math.round((examMid - todayMid) / 86400000);
+      const startDt = parseLocalDateTime(ex.date, ex.timeStart);
+      const endDt = parseLocalDateTime(ex.date, ex.timeEnd);
+      const nowMs = now.getTime();
+      const isPast = nowMs > endDt.getTime();
+      const isLive = nowMs >= startDt.getTime() && nowMs <= endDt.getTime();
+
+      return {
+        ...ex,
+        diffDays,
+        isPast,
+        isLive,
+        sameDayTotal: dateCounts[ex.date] || 1,
+        sameDayIndex: dateSeen[ex.date] || 1,
+        isNext: false,
+      };
+    });
+
+    const firstUpcoming = items.find((it) => !it.isPast);
+    if (firstUpcoming) {
+      firstUpcoming.isNext = true;
+    }
+
+    return { items, nextExam: firstUpcoming || null };
+  }
+
+  function getExamBadgeMeta(item) {
+    if (item.isLive) {
+      return { text: "Идёт сейчас!", cls: "sched-status-live" };
+    }
+    if (item.isPast) {
+      return { text: "Сдан", cls: "sched-status-past" };
+    }
+    if (item.diffDays === 0) {
+      return { text: "Сегодня", cls: "sched-status-today" };
+    }
+    if (item.diffDays === 1) {
+      return { text: "Завтра", cls: "sched-status-soon" };
+    }
+    if (item.isNext) {
+      return { text: `Ближайший · через ${pluralDaysRu(item.diffDays)}`, cls: "sched-status-next" };
+    }
+    if (item.diffDays > 1) {
+      return { text: `Через ${pluralDaysRu(item.diffDays)}`, cls: "sched-status-future" };
+    }
+    return null;
+  }
+
+  function renderScheduleRowsHtml(items) {
+    return items
+      .map((it) => {
+        const badge = getExamBadgeMeta(it);
+        const fmtIcon = it.formatKind === "test" ? "💻" : it.formatKind === "oral" ? "🗣" : "📋";
+        const fmtCls =
+          it.formatKind === "test" ? "fmt-test" : it.formatKind === "oral" ? "fmt-oral" : "fmt-other";
+
+        const locHtml = it.room
+          ? `<span class="sched-loc ${it.isBuilding4 ? "loc-b4" : "loc-main"}" title="${escapeHtml(it.buildingKz)}">📍 ${escapeHtml(it.buildingRu)}, <b>ауд. ${escapeHtml(it.room)}</b></span>`
+          : `<span class="sched-loc loc-none">📍 Кабинет не указан</span>`;
+
+        const sameDayHtml =
+          it.sameDayTotal > 1
+            ? `<span class="sched-sameday" title="В этот день два экзамена">${it.sameDayIndex}-й из ${it.sameDayTotal} за день</span>`
+            : "";
+
+        const actionHtml = it.subjectId
+          ? `<button type="button" class="btn btn-outline btn-xs sched-go-btn js-sched-prep" data-sid="${escapeHtml(it.subjectId)}">Готовиться →</button>`
+          : "";
+
+        const rowStateCls = it.isPast
+          ? "is-past"
+          : it.isLive || it.diffDays === 0
+          ? "is-today"
+          : it.isNext
+          ? "is-next"
+          : "";
+
+        return `
+          <div class="sched-row ${rowStateCls}">
+            <div class="sched-when">
+              <div class="sched-date-line">
+                <strong class="sched-date">${escapeHtml(it.dateLabel)}</strong>
+                <span class="sched-day">${escapeHtml(it.dayShort)} · ${escapeHtml(it.dayKz)}</span>
+              </div>
+              <div class="sched-time">🕘 ${escapeHtml(it.timeStart)} – ${escapeHtml(it.timeEnd)}</div>
+              <div class="sched-when-tags">
+                ${badge ? `<span class="sched-status ${badge.cls}">${escapeHtml(badge.text)}</span>` : ""}
+                ${sameDayHtml}
+              </div>
+            </div>
+
+            <div class="sched-subject">
+              <div class="sched-subj-main">${escapeHtml(it.titleMain)}</div>
+              <div class="sched-subj-sub">${escapeHtml(it.titleSub)}</div>
+              <div class="sched-teacher">👤 ${escapeHtml(it.teacher)}</div>
+            </div>
+
+            <div class="sched-meta">
+              <div class="sched-badges">
+                ${locHtml}
+                <span class="sched-fmt ${fmtCls}">${fmtIcon} ${escapeHtml(it.formatRu)}</span>
+              </div>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function bindSchedulePrepButtons(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll(".js-sched-prep").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.dataset.sid;
+        closeScheduleModal();
+        openSubjectModal(sid);
+      });
+    });
+  }
+
+  function buildNextExamBannerText(nextExam) {
+    if (!nextExam) {
+      return "Все экзамены сессии завершены!";
+    }
+    const whenWord = nextExam.isLive
+      ? "Идёт сейчас"
+      : nextExam.diffDays === 0
+      ? `Сегодня в ${nextExam.timeStart}`
+      : nextExam.diffDays === 1
+      ? `Завтра (${nextExam.dateShort}) в ${nextExam.timeStart}`
+      : `${nextExam.dateShort} (${nextExam.dayShort}) в ${nextExam.timeStart}`;
+    const whereWord = nextExam.room ? ` · ${nextExam.buildingRu}, ауд. ${nextExam.room}` : "";
+    return `Ближайший: <b>${escapeHtml(whenWord)}</b> — ${escapeHtml(nextExam.titleMain)}${escapeHtml(whereWord)}`;
+  }
+
+  function renderHomeSchedule() {
+    if (!elHomeSchedule) return;
+    const { items, nextExam } = getScheduleEvaluated();
+    const collapsed = Boolean(store.scheduleCollapsed);
+
+    elHomeSchedule.innerHTML = `
+      <div class="sched-head">
+        <div class="sched-head-left">
+          <div class="sched-title-wrap">
+            <h2>📅 Расписание экзаменов</h2>
+            <span class="sched-period-chip">14 – 25 декабря · 8 экз.</span>
+          </div>
+          <p class="sched-next-line">${buildNextExamBannerText(nextExam)}</p>
+        </div>
+        <div class="sched-head-right">
+          <div class="sched-legend-pills">
+            <span class="sched-mini-pill">💻 5 тестов · Главный корпус</span>
+            <span class="sched-mini-pill is-b4">🗣 2 устных · Корпус №4 (Г)</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-home-sched">
+            ${collapsed ? "Показать расписание (8) ▾" : "Свернуть ▴"}
+          </button>
+        </div>
+      </div>
+      ${
+        collapsed
+          ? ""
+          : `<div class="sched-list">${renderScheduleRowsHtml(items)}</div>`
+      }
+    `;
+
+    const toggleBtn = $("btn-toggle-home-sched");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        store.scheduleCollapsed = !store.scheduleCollapsed;
+        saveStore();
+        renderHomeSchedule();
+      });
+    }
+    bindSchedulePrepButtons(elHomeSchedule);
+  }
+
   // ---------------- Home Rendering ----------------
   function renderHome() {
     updateGlobalStatsUI();
@@ -871,7 +1256,12 @@
       elQuickBar.classList.add("hidden");
     }
 
+    // Exam Schedule Section on Home
+    renderHomeSchedule();
+
     // Subject cards filtered by language
+    const nowForCards = new Date();
+    const todayMidCards = new Date(nowForCards.getFullYear(), nowForCards.getMonth(), nowForCards.getDate()).getTime();
     const filtered = DATA.subjects.filter((s) => {
       if (state.homeLang === "ALL") return true;
       return s.language.includes(state.homeLang);
@@ -890,6 +1280,26 @@
             ? "Устная сессия · ответы на KZ"
             : "Смешанный формат";
 
+        const examInfo = EXAM_BY_SUBJECT.get(s.id);
+        let examChipHtml = "";
+        if (examInfo) {
+          const [ey, em, ed] = examInfo.date.split("-").map(Number);
+          const diffD = Math.round((new Date(ey, em - 1, ed).getTime() - todayMidCards) / 86400000);
+          const endDt = parseLocalDateTime(examInfo.date, examInfo.timeEnd);
+          const isPast = nowForCards.getTime() > endDt.getTime();
+          const isUrgent = !isPast && (diffD === 0 || diffD === 1);
+          const wherePart = examInfo.room
+            ? `${examInfo.buildingRu}, ауд. ${examInfo.room}`
+            : "Кабинет не указан";
+          const dayTag = !isPast && diffD === 0 ? "Сегодня! · " : !isPast && diffD === 1 ? "Завтра · " : "";
+          examChipHtml = `
+            <div class="subj-exam-bar ${isPast ? "is-past" : ""} ${isUrgent ? "is-urgent" : ""}" title="Экзаменатор: ${escapeHtml(examInfo.teacher)}">
+              <span>📅 <b>${escapeHtml(dayTag)}${escapeHtml(examInfo.dateShort)} (${escapeHtml(examInfo.dayShort)})</b> · ${escapeHtml(examInfo.timeStart)}</span>
+              <span class="subj-exam-loc ${examInfo.isBuilding4 ? "is-b4" : ""}">${escapeHtml(wherePart)}</span>
+            </div>
+          `;
+        }
+
         return `
           <div class="subject-card" data-sid="${s.id}">
             <div class="subj-top">
@@ -898,6 +1308,7 @@
             </div>
             <h3>${escapeHtml(s.title)}</h3>
             <p class="subj-sub">${escapeHtml(s.subtitle)} · <span style="color:var(--text-dim)">${kindLabel}</span></p>
+            ${examChipHtml}
             <div class="subj-progress-wrap">
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
               <div class="subj-meta">
@@ -2047,8 +2458,26 @@
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if ($("schedule-modal") && !$("schedule-modal").classList.contains("hidden")) {
+        closeScheduleModal();
+        return;
+      }
+      if ($("network-modal") && !$("network-modal").classList.contains("hidden")) {
+        closeNetworkModal();
+        return;
+      }
+      if (!elModal.classList.contains("hidden")) {
+        closeSubjectModal();
+        return;
+      }
+    }
     if (elViewQuiz.classList.contains("hidden")) return;
-    if (elModal.classList.contains("hidden") && (!$("network-modal") || $("network-modal").classList.contains("hidden"))) {
+    if (
+      elModal.classList.contains("hidden") &&
+      (!$("network-modal") || $("network-modal").classList.contains("hidden")) &&
+      (!$("schedule-modal") || $("schedule-modal").classList.contains("hidden"))
+    ) {
       // ok
     } else {
       return;
@@ -2077,6 +2506,44 @@
       }
     }
   });
+
+  // ---------------- Exam Schedule Modal ----------------
+  const elBtnSchedule = $("btn-schedule");
+  const elSchedModal = $("schedule-modal");
+  const elSchedBody = $("sched-modal-body");
+  const elSchedClose = $("sched-modal-close");
+  const elSchedOk = $("sched-modal-ok");
+
+  function openScheduleModal() {
+    if (!elSchedModal || !elSchedBody) return;
+    const { items, nextExam } = getScheduleEvaluated();
+    elSchedBody.innerHTML = `
+      <div class="sched-modal-summary">
+        <div class="sched-next-banner">${buildNextExamBannerText(nextExam)}</div>
+        <div class="sched-legend-pills">
+          <span class="sched-mini-pill">💻 5 тестов · Главный корпус</span>
+          <span class="sched-mini-pill is-b4">🗣 2 устных · Корпус №4 (Г)</span>
+        </div>
+      </div>
+      <div class="sched-list is-in-modal">${renderScheduleRowsHtml(items)}</div>
+    `;
+    bindSchedulePrepButtons(elSchedBody);
+    elSchedModal.classList.remove("hidden");
+  }
+
+  function closeScheduleModal() {
+    if (!elSchedModal) return;
+    elSchedModal.classList.add("hidden");
+  }
+
+  if (elBtnSchedule) elBtnSchedule.addEventListener("click", openScheduleModal);
+  if (elSchedClose) elSchedClose.addEventListener("click", closeScheduleModal);
+  if (elSchedOk) elSchedOk.addEventListener("click", closeScheduleModal);
+  if (elSchedModal) {
+    elSchedModal.addEventListener("click", (e) => {
+      if (e.target === elSchedModal) closeScheduleModal();
+    });
+  }
 
   // ---------------- Network & Radmin VPN Auto-Discovery Modal ----------------
   const elBtnNetwork = $("btn-network");
